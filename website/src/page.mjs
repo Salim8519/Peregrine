@@ -352,6 +352,7 @@ footer nav a{display:inline-block;padding:6px 8px}
       )
       .join("")}</ul>
     <p class="note2">${t.range.unsigned}</p>
+    <p class="note2">${t.range.signing} <a href="${GH}/blob/main/CODE-SIGNING-POLICY.md">${t.footer.signing}</a></p>
     <p class="note2"><a href="${GH}/releases">${t.range.all}</a></p>
   </section>
 
@@ -363,7 +364,7 @@ footer nav a{display:inline-block;padding:6px 8px}
 
 <footer>
   ${t.footer.species}<br>${t.footer.named}
-  <nav><a href="${GH}">GitHub</a> · <a href="${GH}/releases">${t.footer.releases}</a> · <a href="${GH}/blob/main/docs/CHANGELOG.md">${t.footer.changelog}</a> · <a href="${GH}/blob/main/SECURITY.md">${t.footer.security}</a> · <a href="${GH}/blob/main/docs/SECURITY-MODEL.md">${t.footer.model}</a></nav>
+  <nav><a href="${GH}">GitHub</a> · <a href="${GH}/releases">${t.footer.releases}</a> · <a href="${GH}/blob/main/docs/CHANGELOG.md">${t.footer.changelog}</a> · <a href="${GH}/blob/main/SECURITY.md">${t.footer.security}</a> · <a href="${GH}/blob/main/docs/SECURITY-MODEL.md">${t.footer.model}</a> · <a href="${GH}/blob/main/CODE-SIGNING-POLICY.md">${t.footer.signing}</a> · <a href="${GH}/blob/main/PRIVACY.md">${t.footer.privacy}</a></nav>
 </footer>
 </div>
 

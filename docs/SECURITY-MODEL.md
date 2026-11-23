@@ -49,6 +49,8 @@ whenever a change adds a new input, network listener, file write or dependency.
   and the browser's own cookies; no local app can defend against that.
 - **Unsigned binaries.** Until Windows code signing (SignPath) and Apple notarization are set
   up, the OS shows a warning on first launch. Provenance attestations are the interim proof.
+  Signing rules (CI-built only, manual approval, third-party programs never signed by us):
+  [CODE-SIGNING-POLICY.md](../CODE-SIGNING-POLICY.md), ADR 0026.
 - **What you choose to download.** Peregrine does not scan files for viruses; Windows
   Defender / macOS XProtect do, helped by the Mark-of-the-Web / quarantine flag.
 

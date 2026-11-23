@@ -119,9 +119,18 @@ report a vulnerability: [SECURITY.md](SECURITY.md) · threat model: [docs/SECURI
 
 ## Privacy
 
-Peregrine makes no network requests except the downloads you start. No analytics, no
-accounts, no ads. The browser extension only talks to the Peregrine app on your own computer
-([extension privacy policy](extension/PRIVACY.md)).
+Peregrine makes no network requests except the downloads you start and a small daily
+check for a newer version (it sends nothing about you; turn it off in Settings). No
+analytics, no accounts, no ads. The browser extension only talks to the Peregrine app on
+your own computer. Details: [privacy policy](PRIVACY.md) ·
+[extension privacy policy](extension/PRIVACY.md).
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by
+[SignPath Foundation](https://signpath.org/) (Windows builds, from the first signed
+release). Who builds, reviews and approves signed releases:
+[CODE-SIGNING-POLICY.md](CODE-SIGNING-POLICY.md).
 
 ## License
 

@@ -52,6 +52,9 @@ v0.2.0 released 2026-11-14: scheduler, tray, notifications, start at sign-in, 16
   - [x] Step 1: update check + "new version" notice, user can turn it off (ADR 0020)
   - [ ] Step 2: signed download and install (Windows first; own ADR)
 - [ ] Code signing: SignPath (Windows), Apple notarization (macOS)
+  - [x] Code signing policy + privacy policy published (ADR 0026)
+  - [ ] Apply to SignPath Foundation, then add the signing step to release.yml
+  - [ ] Apple notarization (needs a paid Apple Developer account)
 - [ ] **v1.0 beta release**
 
 ## Security baseline

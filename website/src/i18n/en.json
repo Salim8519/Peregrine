@@ -113,6 +113,7 @@
       ["Browser extension", "Chromium browsers; the app walks you through it", "extension", "", ""]
     ],
     "unsigned": "Early preview: builds are not code-signed yet. Windows SmartScreen: <i>More info</i> → <i>Run anyway</i>. macOS: open the app once, then System Settings → Privacy &amp; Security → <i>Open Anyway</i>. Check any file against <a href=\"/download/checksums\">SHA256SUMS.txt</a>.",
+    "signing": "Free code signing provided by SignPath.io, certificate by SignPath Foundation (Windows builds, from the first signed release).",
     "all": "All files and older versions on GitHub"
   },
   "footer": {
@@ -121,6 +122,8 @@
     "releases": "Releases",
     "changelog": "Changelog",
     "security": "Security",
+    "signing": "Code signing policy",
+    "privacy": "Privacy",
     "model": "Threat model"
   }
 }

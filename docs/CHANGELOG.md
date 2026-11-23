@@ -4,6 +4,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Newest first.
 
 ## Unreleased
 
+### Added
+- A code signing policy (CODE-SIGNING-POLICY.md) and a privacy policy (PRIVACY.md), linked
+  from the website, README and release notes, ahead of free Windows code signing through
+  SignPath Foundation (ADR 0026).
+
 ## [0.5.7] - 2026-11-19
 
 A macOS compatibility release. Windows behaves exactly as in 0.5.6.
