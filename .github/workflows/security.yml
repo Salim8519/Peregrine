@@ -59,7 +59,7 @@ jobs:
         if: matrix.language == 'go'
         with:
           go-version-file: go.mod
-      - uses: github/codeql-action/init@v3
+      - uses: github/codeql-action/init@v4
         with:
           languages: ${{ matrix.language }}
           build-mode: ${{ matrix.language == 'go' && 'manual' || 'none' }}
@@ -70,6 +70,6 @@ jobs:
           go build ./...
           mkdir -p desktop/frontend/dist && echo '<!doctype html>' > desktop/frontend/dist/index.html
           cd desktop && go build ./...
-      - uses: github/codeql-action/analyze@v3
+      - uses: github/codeql-action/analyze@v4
         with:
           category: /language:${{ matrix.language }}
