@@ -3,7 +3,7 @@ module github.com/Salim8519/Peregrine
 go 1.27.4
 
 require (
-	github.com/anacrolix/generics v0.2.0
+	github.com/anacrolix/generics v0.3.0
 	github.com/anacrolix/torrent v1.62.0
 	github.com/fclairamb/ftpserverlib v0.33.1
 	github.com/spf13/afero v1.15.0
