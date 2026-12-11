@@ -6,7 +6,7 @@ require (
 	fyne.io/systray v1.12.2
 	github.com/Salim8519/Peregrine v0.0.0
 	github.com/wailsapp/wails/v2 v2.17.1
-	golang.org/x/sys v0.50.0
+	golang.org/x/sys v0.51.0
 )
 
 require (
