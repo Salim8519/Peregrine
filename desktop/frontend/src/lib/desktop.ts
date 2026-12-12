@@ -19,6 +19,7 @@ interface DesktopWindow {
         PopupFit?(contentH: number, innerH: number): Promise<void>;
         PopupActive?(): Promise<boolean>;
         PopupPending?(): Promise<Capture | null>;
+        TakeEarlyCapture?(): Promise<Capture | null>;
       };
     };
   };
@@ -80,6 +81,18 @@ export async function popupActive(): Promise<boolean> {
 export async function popupPending(): Promise<Capture | null> {
   try {
     return (await w().go?.main?.App?.PopupPending?.()) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * A link that reached the app while this UI was still loading (the browser started the app
+ * for a download). Call once, after subscribing to engine events: later links come as events.
+ */
+export async function takeEarlyCapture(): Promise<Capture | null> {
+  try {
+    return (await w().go?.main?.App?.TakeEarlyCapture?.()) ?? null;
   } catch {
     return null;
   }

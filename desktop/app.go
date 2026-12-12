@@ -30,7 +30,8 @@ type App struct {
 	initErr        error
 	closeProtocols func() // releases torrent ports etc. after the engine stops
 	life           *life
-	pop            popup // quick-add popup state (popup.go)
+	pop            popup        // quick-add popup state (popup.go)
+	inbox          captureInbox // a link that arrived before the UI was listening (inbox.go)
 }
 
 // NewApp creates the app; the engine starts in startup.
@@ -92,6 +93,7 @@ func (a *App) initEngine() error {
 	a.unsub = a.svc.Subscribe(func(e api.Event) {
 		if e.Type == "capture" {
 			a.pop.captured(e.Capture)
+			a.inbox.captured(e.Capture)
 		}
 		if forwardToUI(e, a.life.uiHidden.Load()) {
 			wruntime.EventsEmit(a.ctx, "peregrine:event", e)
@@ -157,10 +159,7 @@ func bundledExtensionDir() string {
 func (a *App) domReady(ctx context.Context) {
 	// A URL passed on the first launch (e.g. "Peregrine.exe https://...") opens the add dialog.
 	if u := urlArg(os.Args[1:]); u != "" {
-		go func() {
-			time.Sleep(1500 * time.Millisecond) // let the UI subscribe to events first
-			a.captureURL(u)
-		}()
+		go a.captureURL(u) // the inbox keeps it until the UI is listening
 	}
 }
 

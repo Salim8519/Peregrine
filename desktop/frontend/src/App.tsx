@@ -43,7 +43,7 @@ import {
 } from "./lib/download";
 import { looksDownloadable, parseBatch } from "./lib/batch";
 import { formatSpeed, nextSpeedHistory } from "./lib/format";
-import { cancelPowerAction, onDone, onPopup, onPower, popupActive, popupDone, popupFit, popupPending, PowerEvent, setFocused } from "./lib/desktop";
+import { cancelPowerAction, onDone, onPopup, onPower, popupActive, popupDone, popupFit, popupPending, PowerEvent, setFocused, takeEarlyCapture } from "./lib/desktop";
 import { PowerDialog, ScheduleBadge } from "./components/Schedule";
 
 /** Keeps a number+unit like "4.6 MB/s" in order inside Arabic sentences (Unicode LRI ... PDI). */
@@ -118,6 +118,12 @@ export default function App() {
     [push],
   );
   const { downloads, settings, setSettings, schedule, version, update, connected, refresh } = useEngine(api, { onCapture, onTransition });
+  // A link that arrived while this UI was loading (the browser started the app for it) was
+  // sent before useEngine subscribed: ask for it now. Runs after useEngine's effect, so no
+  // link can fall between the two. An add dialog already open for a link is kept.
+  useEffect(() => {
+    void takeEarlyCapture().then((c) => c && setModal((m) => (m?.type === "add" ? m : { type: "add", initial: c })));
+  }, []);
 
   // System notifications are only shown while the window is not focused (desktop).
   useEffect(() => {

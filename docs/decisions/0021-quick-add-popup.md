@@ -34,7 +34,9 @@ When the download finished, the notification could only open the app, not the fi
 - A link handed over by a second launch or the OS (`Peregrine.exe <url>`, magnet links,
   `.torrent` files) no longer opens the full window first; the capture decides.
 - The desktop keeps the link the popup is for, so a UI that loads after the capture event
-  (a link right after start) still shows it (`PopupPending`).
+  (a link right after start) still shows it (`PopupPending`). A link that arrives while
+  the UI is loading and the popup is not used (the browser started the app) is kept the same
+  way and handed to the UI once it is listening (`TakeEarlyCapture`, `desktop/inbox.go`).
 - **Notification buttons.** The "Download complete" notification has two buttons, Open file
   and Show in folder, which call the existing `openFile` / `showInFolder` methods for that
   download. Clicking the notification itself still opens the app. Labels follow the app

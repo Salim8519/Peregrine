@@ -4,6 +4,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Newest first.
 
 ## Unreleased
 
+### Fixed
+- A download sent from the browser while Peregrine was not running started the app but
+  showed no add dialog, so the link had to be clicked again. The app now keeps a link that
+  arrives while its window is still loading and shows it once the window is ready.
+
 ### Added
 - A code signing policy (CODE-SIGNING-POLICY.md) and a privacy policy (PRIVACY.md), linked
   from the website, README and release notes, ahead of free Windows code signing through
