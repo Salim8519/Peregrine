@@ -4,6 +4,10 @@ Format: [Keep a Changelog](https://keepachangelog.com/). Newest first.
 
 ## Unreleased
 
+## [0.5.8] - 2026-12-12
+
+A bug-fix release.
+
 ### Fixed
 - A download sent from the browser while Peregrine was not running started the app but
   showed no add dialog, so the link had to be clicked again. The app now keeps a link that
