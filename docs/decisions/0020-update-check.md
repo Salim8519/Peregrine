@@ -38,6 +38,6 @@ useful on its own and needs no signing keys, so we ship it first and keep instal
 ## Consequences
 - One small HTTPS request to api.github.com per day is the only traffic besides downloads.
   SPEC, SECURITY.md and SECURITY-MODEL.md (T24) say so.
-- GitHub's unauthenticated limit (60 requests/hour per IP) is far above one per day; a 403
-  is treated like being offline.
+- GitHub's unauthenticated limit (60 requests/hour per IP) is far above one per day, but
+  it is shared by everything on the connection; ADR 0027 adds a fallback for a refused API.
 - Step 2 (signed download and install, Windows first) builds on `internal/update`.

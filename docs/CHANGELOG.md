@@ -12,6 +12,9 @@ A bug-fix release.
 - A download sent from the browser while Peregrine was not running started the app but
   showed no add dialog, so the link had to be clicked again. The app now keeps a link that
   arrives while its window is still loading and shows it once the window is ready.
+- "Check now" could say "Are you connected to the internet?" when GitHub was only refusing
+  too many requests from your connection. The check now falls back to GitHub's release page,
+  which has no such limit (ADR 0027).
 
 ### Added
 - A code signing policy (CODE-SIGNING-POLICY.md) and a privacy policy (PRIVACY.md), linked

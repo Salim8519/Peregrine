@@ -10,7 +10,8 @@ store or send any information about you to the Peregrine project or anyone else.
   yt-dlp, which contacts that site the same way. These servers see what any web download
   shows them: your IP address and the request.
 - **The update check (can be turned off).** About once a day the desktop app asks GitHub
-  (`api.github.com`) which Peregrine release is the newest. The request carries no cookies,
+  (`api.github.com`, or the `github.com` release page when the API is busy) which Peregrine
+  release is the newest. The request carries no cookies,
   no IDs and nothing about you or your downloads; GitHub sees your IP address. Turn it off
   in Settings → *Check for new versions automatically*. Nothing is ever downloaded or
   installed automatically.
