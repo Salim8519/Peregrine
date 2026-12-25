@@ -5,7 +5,7 @@ go 1.27.4
 require (
 	fyne.io/systray v1.12.2
 	github.com/Salim8519/Peregrine v0.0.0
-	github.com/wailsapp/wails/v2 v2.17.1
+	github.com/wailsapp/wails/v2 v2.17.4
 	golang.org/x/sys v0.50.0
 )
 
